@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+  <!-- PWA META TAGS -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="FleurApp">
+  <meta name="theme-color" content="#C2185B">
+  <meta name="msapplication-TileColor" content="#C2185B">
+  <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkZsZXVyQXBwIPCfjLggLSBTdWl2aSBkZSBDeWNsZSIsCiAgInNob3J0X25hbWUiOiAiRmxldXJBcHAiLAogICJkZXNjcmlwdGlvbiI6ICJTdWl2aSBkZSBjeWNsZSBtZW5zdHJ1ZWwgwrcgU3dpdmkgc2lrIG1hbnN0ecOobCDCtyBNZW5zdHJ1YWwgY3ljbGUgdHJhY2tlciIsCiAgInN0YXJ0X3VybCI6ICIvaW5kZXguaHRtbCIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI0ZGRjBGNSIsCiAgInRoZW1lX2NvbG9yIjogIiNDMjE4NUIiLAogICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsCiAgImxhbmciOiAiZnIiLAogICJjYXRlZ29yaWVzIjogWyJoZWFsdGgiLCAibGlmZXN0eWxlIiwgIm1lZGljYWwiXSwKICAiaWNvbnMiOiBbCiAgICB7ICJzcmMiOiAiaWNvbi0xOTIucG5nIiwgInNpemVzIjogIjE5MngxOTIiLCAidHlwZSI6ICJpbWFnZS9wbmciLCAicHVycG9zZSI6ICJhbnkgbWFza2FibGUiIH0sCiAgICB7ICJzcmMiOiAiaWNvbi01MTIucG5nIiwgInNpemVzIjogIjUxMng1MTIiLCAidHlwZSI6ICJpbWFnZS9wbmciLCAicHVycG9zZSI6ICJhbnkgbWFza2FibGUiIH0KICBdLAogICJzY3JlZW5zaG90cyI6IFtdLAogICJyZWxhdGVkX2FwcGxpY2F0aW9ucyI6IFtdLAogICJwcmVmZXJfcmVsYXRlZF9hcHBsaWNhdGlvbnMiOiBmYWxzZQp9Cg==">
+  <link rel="apple-touch-icon" href="data:image/png;base64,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">
+  <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+  <link rel="icon" type="image/png" sizes="512x512" href="data:image/png;base64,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">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FleurApp 🌸</title>
+
+<!-- ===== GOOGLE ADMOB ===== -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-app-pub-2624571603613604"
+     crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rose-deep:#C2185B;--rose-mid:#E91E8C;--rose-soft:#F48FB1;--rose-pale:#FCE4EC;--rose-blush:#FFF0F5;--fertile:#2E7D32;--fertile-light:#A5D6A7;--ovul:#FF6F00;--ovul-light:#FFCC80;--period-red:#B71C1C;--period-light:#EF9A9A;--safe-blue:#1565C0;--safe-light:#BBDEFB;--text-dark:#2D1B2E;--text-mid:#6D4C5E;--text-light:#A07080;--shadow:rgba(194,24,91,0.15);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#FFF0F5 0%,#FCE4EC 40%,#F8BBD0 100%);min-height:100vh;color:var(--text-dark);overflow-x:hidden;}
+body::before{content:'🌸 🌺 🌼 🌸 🌺 🌸 🌼 🌺 🌸 🌼';position:fixed;top:-20px;left:0;right:0;font-size:1.5rem;letter-spacing:60px;opacity:0.05;pointer-events:none;z-index:0;animation:floatPetal 25s linear infinite;white-space:nowrap;}
+@keyframes floatPetal{from{transform:translateY(-20px)}to{transform:translateY(110vh)}}
+
+/* LOGIN */
+#login-screen{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#C2185B,#E91E8C,#F48FB1);padding:20px;}
+.login-box{background:white;border-radius:32px;padding:36px 28px;width:100%;max-width:360px;box-shadow:0 24px 60px rgba(0,0,0,0.25);animation:popIn .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.login-logo{text-align:center;margin-bottom:22px;}
+.login-logo-icon{font-size:3rem;display:block;}
+.login-logo-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--rose-deep);}
+.login-logo-sub{font-size:.72rem;color:var(--text-light);letter-spacing:2px;text-transform:uppercase;}
+.login-tabs{display:flex;background:var(--rose-pale);border-radius:14px;padding:4px;margin-bottom:18px;gap:4px;}
+.login-tab{flex:1;padding:9px;border:none;background:transparent;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:var(--text-light);cursor:pointer;transition:all .2s;}
+.login-tab.active{background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));color:white;box-shadow:0 3px 10px var(--shadow);}
+.lform{display:none;} .lform.active{display:block;}
+.input-wrap{position:relative;margin-bottom:12px;}
+.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1rem;}
+.login-input{width:100%;padding:13px 14px 13px 42px;border:2px solid #F8BBD0;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--text-dark);background:var(--rose-blush);outline:none;transition:all .2s;}
+.login-input:focus{border-color:var(--rose-mid);background:white;box-shadow:0 0 0 3px rgba(233,30,140,.08);}
+.btn-login{width:100%;padding:14px;background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));color:white;border:none;border-radius:16px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px var(--shadow);margin-top:2px;}
+.btn-login:hover{transform:translateY(-2px);}
+.divider{text-align:center;color:var(--text-light);font-size:.78rem;margin:10px 0;position:relative;}
+.divider::before,.divider::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:#F8BBD0;}
+.divider::before{left:0}.divider::after{right:0}
+.btn-guest{width:100%;padding:11px;background:var(--rose-pale);color:var(--rose-deep);border:2px solid #F8BBD0;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;}
+.lerr{background:#FFEBEE;border:1px solid var(--period-light);border-radius:10px;padding:9px 13px;font-size:.78rem;color:var(--period-red);margin-top:8px;display:none;}
+
+/* APP */
+#app-screen{display:block;position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 0 82px;}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));padding:28px 18px 48px;text-align:center;position:relative;overflow:hidden;border-radius:0 0 34px 34px;box-shadow:0 8px 30px rgba(194,24,91,.3);}
+.header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.1),transparent 50%);pointer-events:none;}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.header-user{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.2);border-radius:20px;padding:5px 11px;}
+.avatar{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:.85rem;}
+.uname{color:white;font-size:.78rem;font-weight:600;}
+.header-right{display:flex;gap:6px;}
+.lang-toggle{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:5px 10px;color:white;font-size:.68rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;letter-spacing:.5px;}
+.lang-toggle:hover{background:rgba(255,255,255,.4);}
+.logout-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:5px 8px;color:white;font-size:.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.app-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:white;letter-spacing:-.5px;}
+.app-sub{color:rgba(255,255,255,.75);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.status-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:6px 15px;margin-top:10px;font-size:.78rem;color:white;font-weight:500;}
+.sdot{width:7px;height:7px;border-radius:50%;background:#fff;animation:sPulse 2s infinite;}
+@keyframes sPulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* TABS */
+.tabs{display:flex;gap:2px;padding:10px;background:white;box-shadow:0 2px 12px rgba(0,0,0,.05);position:sticky;top:0;z-index:50;overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:1;min-width:48px;padding:8px 2px;border:none;background:transparent;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.62rem;font-weight:600;color:var(--text-light);cursor:pointer;transition:all .2s;text-align:center;white-space:nowrap;}
+.tab.active{background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));color:white;box-shadow:0 3px 10px var(--shadow);}
+.tab-icon{font-size:.95rem;display:block;margin-bottom:1px;}
+
+/* SECTIONS */
+.section{display:none;padding:14px;animation:fadeUp .3s ease;}
+.section.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARD */
+.card{background:white;border-radius:20px;padding:18px;box-shadow:0 4px 18px var(--shadow);margin-bottom:13px;border:1px solid rgba(194,24,91,.06);}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--rose-deep);margin-bottom:3px;}
+.card-sub{font-size:.76rem;color:var(--text-light);margin-bottom:16px;}
+.fg{margin-bottom:13px;}
+.flabel{display:block;font-size:.73rem;font-weight:700;color:var(--text-mid);letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px;}
+.finput{width:100%;padding:11px 14px;border:2px solid #F8BBD0;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.92rem;color:var(--text-dark);background:var(--rose-blush);outline:none;transition:all .2s;}
+.finput:focus{border-color:var(--rose-mid);background:white;box-shadow:0 0 0 3px rgba(233,30,140,.07);}
+.btn-p{width:100%;padding:13px;background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));color:white;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px var(--shadow);}
+.btn-p:hover{transform:translateY(-2px);}
+.btn-s{width:100%;padding:10px;background:var(--rose-pale);color:var(--rose-deep);border:2px solid #F8BBD0;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;margin-top:8px;}
+
+/* TODAY BANNER */
+.today-banner{border-radius:16px;padding:16px;margin-bottom:13px;display:flex;align-items:center;gap:13px;}
+.today-banner.period{background:linear-gradient(135deg,#FFEBEE,#FFCDD2);border:2px solid var(--period-light);}
+.today-banner.fertile{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border:2px solid var(--fertile-light);}
+.today-banner.ovulation{background:linear-gradient(135deg,#FFF8E1,#FFE0B2);border:2px solid var(--ovul-light);}
+.today-banner.safe{background:linear-gradient(135deg,#E3F2FD,#BBDEFB);border:2px solid var(--safe-light);}
+.today-banner.unknown{background:linear-gradient(135deg,var(--rose-pale),#FCE4EC);border:2px solid #F8BBD0;}
+.bicon{font-size:2.2rem;}
+.btitle{font-weight:700;font-size:.92rem;margin-bottom:2px;}
+.bdesc{font-size:.76rem;color:var(--text-mid);line-height:1.4;}
+
+/* GRID */
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px;}
+.ovc{background:white;border-radius:16px;padding:14px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.05);}
+.ov-icon{font-size:1.5rem;margin-bottom:4px;}
+.ov-val{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;line-height:1;}
+.ov-lbl{font-size:.66rem;color:var(--text-light);margin-top:2px;font-weight:500;}
+.ovc-p .ov-val{color:var(--period-red)}.ovc-f .ov-val{color:var(--fertile)}.ovc-o .ov-val{color:var(--ovul)}.ovc-s .ov-val{color:var(--safe-blue)}
+
+/* RING */
+.ring-c{display:flex;justify-content:center;margin:12px 0;}
+.ring-w{position:relative;width:170px;height:170px;}
+.ring-w svg{transform:rotate(-90deg);}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.ring-num{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;color:var(--rose-deep);line-height:1;}
+.ring-lbl{font-size:.65rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1px;font-weight:600;}
+.ring-phase{font-size:.7rem;color:var(--rose-mid);font-weight:600;margin-top:2px;}
+
+/* CALENDAR */
+.cal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.cal-month{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--rose-deep);}
+.cal-nav{background:var(--rose-pale);border:none;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:1rem;color:var(--rose-deep);display:flex;align-items:center;justify-content:center;}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.cdh{text-align:center;font-size:.6rem;font-weight:700;color:var(--text-light);letter-spacing:.5px;padding:2px 0 6px;text-transform:uppercase;}
+.cd{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:.72rem;font-weight:500;cursor:pointer;transition:all .15s;}
+.cd.empty{pointer-events:none;}.cd.today{font-weight:700;box-shadow:0 0 0 2px var(--rose-mid);}
+.cd.period{background:var(--period-light);color:var(--period-red);font-weight:700;}
+.cd.fertile{background:var(--fertile-light);color:var(--fertile);font-weight:600;}
+.cd.ovulation{background:var(--ovul-light);color:var(--ovul);font-weight:700;}
+.cd.safe{background:var(--safe-light);color:var(--safe-blue);}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px;}
+.li{display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--text-mid);}
+.ldot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.ldot.period{background:var(--period-light)}.ldot.fertile{background:var(--fertile-light)}.ldot.ovulation{background:var(--ovul-light)}.ldot.safe{background:var(--safe-light)}
+
+/* PHASES */
+.pc{background:white;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 3px 12px rgba(0,0,0,.05);border-left:4px solid;display:flex;align-items:flex-start;gap:11px;}
+.pc.period{border-color:var(--period-red)}.pc.fertile{border-color:var(--fertile)}.pc.ovulation{border-color:var(--ovul)}.pc.safe{border-color:var(--safe-blue)}
+.pc-icon{font-size:1.7rem;flex-shrink:0;}
+.pc-title{font-weight:700;font-size:.88rem;margin-bottom:2px;}
+.pc-days{font-size:.76rem;font-weight:600;margin-bottom:3px;}
+.pc.period .pc-days{color:var(--period-red)}.pc.fertile .pc-days{color:var(--fertile)}.pc.ovulation .pc-days{color:var(--ovul)}.pc.safe .pc-days{color:var(--safe-blue)}
+.pc-desc{font-size:.74rem;color:var(--text-mid);line-height:1.5;}
+.rbadge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.65rem;font-weight:700;letter-spacing:.5px;margin-top:4px;}
+.risk-high{background:#FFEBEE;color:var(--period-red)}.risk-vhigh{background:#FFF3E0;color:var(--ovul)}.risk-low{background:#E8F5E9;color:var(--fertile)}.risk-min{background:#E3F2FD;color:var(--safe-blue)}
+
+/* SYMPTOMS */
+.symp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:13px;}
+.symp-btn{background:white;border:2px solid #F8BBD0;border-radius:14px;padding:12px 5px;text-align:center;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.symp-btn.active{background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));border-color:transparent;color:white;box-shadow:0 4px 12px var(--shadow);}
+.si{font-size:1.3rem;margin-bottom:3px;}
+.sl{font-size:.66rem;font-weight:600;color:var(--text-mid);}
+.symp-btn.active .sl{color:rgba(255,255,255,.9);}
+.pain-card{background:white;border-radius:16px;padding:14px;box-shadow:0 3px 12px rgba(0,0,0,.05);margin-bottom:10px;}
+.pain-lbl{font-size:.73rem;font-weight:700;color:var(--text-mid);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px;}
+.pain-slider{-webkit-appearance:none;width:100%;height:7px;border-radius:4px;background:linear-gradient(to right,var(--fertile-light),var(--ovul-light),var(--period-light));outline:none;margin-bottom:6px;}
+.pain-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));cursor:pointer;box-shadow:0 2px 8px var(--shadow);}
+.pain-lvls{display:flex;justify-content:space-between;font-size:.66rem;color:var(--text-light);}
+.notes-area{width:100%;padding:12px 14px;border:2px solid #F8BBD0;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--text-dark);background:var(--rose-blush);resize:vertical;min-height:80px;outline:none;transition:all .2s;}
+.notes-area:focus{border-color:var(--rose-mid);background:white;}
+
+/* NOTIF */
+.nrow{background:white;border-radius:16px;padding:14px;margin-bottom:9px;box-shadow:0 3px 12px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:space-between;gap:11px;}
+.ntitle{font-weight:700;font-size:.86rem;color:var(--text-dark);}
+.ndesc{font-size:.71rem;color:var(--text-light);margin-top:1px;}
+.toggle{position:relative;width:44px;height:24px;flex-shrink:0;}
+.toggle input{opacity:0;width:0;height:0;}
+.tslider{position:absolute;inset:0;background:#ddd;border-radius:12px;cursor:pointer;transition:.3s;}
+.tslider::before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:white;border-radius:50%;transition:.3s;box-shadow:0 1px 4px rgba(0,0,0,.2);}
+.toggle input:checked+.tslider{background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));}
+.toggle input:checked+.tslider::before{transform:translateX(20px);}
+
+/* INFO BOX */
+.ibox{background:linear-gradient(135deg,#FFF8E1,#FFF3CD);border:1px solid #FFE082;border-radius:13px;padding:12px 14px;margin-bottom:12px;display:flex;gap:8px;align-items:flex-start;}
+.ibox-icon{font-size:1rem;flex-shrink:0;}
+.ibox-text{font-size:.74rem;color:#5D4037;line-height:1.5;}
+.ibox-text strong{font-weight:700;}
+
+/* SECTION HEADER */
+.sh{margin-bottom:13px;}
+.stitle{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;color:var(--rose-deep);}
+.ssub{font-size:.74rem;color:var(--text-light);margin-top:1px;}
+
+/* LANGUAGE OPTIONS */
+.lang-opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:11px;}
+.lang-opt{border:2px solid #F8BBD0;border-radius:13px;padding:13px 6px;text-align:center;cursor:pointer;transition:all .2s;background:var(--rose-blush);}
+.lang-opt:hover{border-color:var(--rose-mid);}
+.lang-opt.sel{background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));border-color:transparent;color:white;box-shadow:0 4px 14px var(--shadow);}
+.lang-flag{font-size:1.7rem;display:block;margin-bottom:4px;}
+.lang-name{font-size:.72rem;font-weight:700;color:var(--text-mid);}
+.lang-opt.sel .lang-name{color:white;}
+
+/* PROFILE */
+.pav{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 12px;box-shadow:0 6px 18px var(--shadow);}
+.pname{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--rose-deep);text-align:center;}
+.pemail{font-size:.76rem;color:var(--text-light);text-align:center;margin-bottom:16px;}
+.stats-g{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px;}
+.sbox{background:var(--rose-pale);border-radius:13px;padding:12px 6px;text-align:center;}
+.sv{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--rose-deep);}
+.sl2{font-size:.63rem;color:var(--text-light);font-weight:600;letter-spacing:.3px;}
+
+/* ===== ADMOB BANNER ===== */
+.admob-banner-wrap {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 0;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+  min-height: 60px;
+}
+/* Push content above banner */
+#app-screen { padding-bottom: 148px !important; }
+
+/* ===== REWARDED AD BUTTON ===== */
+.rewarded-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #FF6F00, #FFA000);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 20px;
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 16px rgba(255,111,0,0.35);
+  transition: all .2s;
+}
+.rewarded-btn:hover { transform: translateY(-2px); }
+.rewarded-btn-icon { font-size: 1.4rem; }
+.rewarded-progress {
+  background: #FFF8E1;
+  border: 2px solid #FFE082;
+  border-radius: 13px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  display: none;
+}
+.rewarded-progress.show { display: block; }
+.rp-title { font-weight: 700; font-size: .86rem; color: #E65100; margin-bottom: 6px; }
+.rp-bar-wrap { background: #FFE082; border-radius: 10px; height: 10px; overflow: hidden; }
+.rp-bar { height: 100%; background: linear-gradient(90deg, #FF6F00, #FFA000); border-radius: 10px; width: 0%; transition: width .3s; }
+
+/* ===== PREMIUM BADGE ===== */
+.premium-badge {
+  background: linear-gradient(135deg, #FFD700, #FFA000);
+  color: #5D4037;
+  border-radius: 50px;
+  padding: 4px 12px;
+  font-size: .68rem;
+  font-weight: 700;
+  margin-left: 8px;
+}
+.sms-filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:7px;margin-bottom:13px;scrollbar-width:none;}
+.sms-filters::-webkit-scrollbar{display:none;}
+.fchip{flex-shrink:0;padding:6px 13px;border:2px solid #F8BBD0;border-radius:50px;font-size:.73rem;font-weight:600;color:var(--text-mid);background:white;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.fchip.active{background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));border-color:transparent;color:white;box-shadow:0 3px 10px var(--shadow);}
+.sms-card{background:white;border-radius:18px;padding:16px 16px 14px;margin-bottom:11px;box-shadow:0 4px 16px rgba(0,0,0,.07);border:1px solid rgba(194,24,91,.06);position:relative;overflow:hidden;transition:transform .2s;}
+.sms-card:hover{transform:translateY(-2px);}
+.sms-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(to bottom,var(--rose-deep),var(--rose-mid));}
+.sms-cat{font-size:.63rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rose-mid);margin-bottom:7px;padding-left:6px;}
+.sms-txt{font-size:.88rem;line-height:1.65;color:var(--text-dark);padding-left:6px;font-style:italic;}
+.sms-acts{display:flex;gap:7px;margin-top:11px;padding-left:6px;}
+.btn-copy{flex:1;padding:9px;background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));color:white;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:4px;}
+.btn-copy:hover{transform:translateY(-1px);box-shadow:0 4px 12px var(--shadow);}
+.btn-copy.done{background:linear-gradient(135deg,#2E7D32,#43A047);}
+.btn-fav{padding:9px 12px;background:var(--rose-pale);color:var(--rose-deep);border:2px solid #F8BBD0;border-radius:10px;font-size:.82rem;cursor:pointer;transition:all .2s;}
+.btn-fav.on{background:#FFD700;border-color:#FFD700;color:#5D4037;}
+.sms-deco{position:absolute;bottom:-10px;right:10px;font-size:3rem;opacity:.04;pointer-events:none;}
+
+/* TOAST */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,var(--rose-deep),var(--rose-mid));color:white;padding:10px 20px;border-radius:50px;font-size:.82rem;font-weight:600;z-index:300;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px var(--shadow);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* PWA INSTALL BANNER */
+#pwa-banner {
+  position: fixed;
+  bottom: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 452px;
+  background: white;
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 30px rgba(194,24,91,0.25);
+  border: 2px solid #F8BBD0;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  z-index: 500;
+  animation: slideUp2 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes slideUp2 {
+  from { transform: translateX(-50%) translateY(30px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0);   opacity: 1; }
+}
+#pwa-banner.show { display: flex; }
+.pwa-icon { font-size: 2rem; flex-shrink: 0; }
+.pwa-info { flex: 1; }
+.pwa-title { font-weight: 700; font-size: 0.88rem; color: #2D1B2E; }
+.pwa-desc  { font-size: 0.72rem; color: #A07080; margin-top: 1px; }
+.pwa-btns  { display: flex; gap: 6px; flex-shrink: 0; }
+.btn-install {
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #C2185B, #E91E8C);
+  color: white; border: none; border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  white-space: nowrap;
+}
+.btn-dismiss {
+  padding: 8px 10px;
+  background: #FCE4EC; color: #C2185B;
+  border: none; border-radius: 10px;
+  font-size: 0.78rem; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<!-- APP -->
+<div id="app-screen">
+  <div class="header">
+    <div class="header-top">
+      <div class="header-user"><div class="avatar">🌸</div><span class="uname">FleurApp</span></div>
+      <div class="header-right">
+        <button class="lang-toggle" id="lang-ind" onclick="cycleLang()">🇫🇷 FR</button>
+      </div>
+    </div>
+    <div class="app-title">🌸 FleurApp</div>
+    <div class="app-sub" id="hdr-sub">Suivi de Cycle</div>
+    <div class="status-pill"><div class="sdot" id="sdot"></div><span id="stxt">—</span></div>
+  </div>
+
+  <div class="tabs" id="main-tabs">
+    <button class="tab active" onclick="showTab('home',this)"><span class="tab-icon">🏠</span><span class="tlbl" data-k="t0"></span></button>
+    <button class="tab" onclick="showTab('calendar',this)"><span class="tab-icon">📅</span><span class="tlbl" data-k="t1"></span></button>
+    <button class="tab" onclick="showTab('fertility',this)"><span class="tab-icon">🌿</span><span class="tlbl" data-k="t2"></span></button>
+    <button class="tab" onclick="showTab('symptoms',this)"><span class="tab-icon">💊</span><span class="tlbl" data-k="t3"></span></button>
+    <button class="tab" onclick="showTab('sms',this)"><span class="tab-icon">💌</span><span class="tlbl" data-k="t4"></span></button>
+    <button class="tab" onclick="showTab('settings',this)"><span class="tab-icon">⚙️</span><span class="tlbl" data-k="t5"></span></button>
+  </div>
+
+  <!-- HOME -->
+  <div class="section active" id="tab-home">
+    <div id="setup-sec">
+      <div class="card">
+        <div class="card-title" id="setup-title">🌸 Bienvenue!</div>
+        <div class="card-sub" id="setup-sub">Configurez votre cycle pour commencer</div>
+        <div class="fg"><label class="flabel" id="lp-lbl">📅 Date des dernières règles</label><input type="date" class="finput" id="last-period"></div>
+        <div class="fg"><label class="flabel" id="cl-lbl">🔄 Durée du cycle (jours)</label><input type="number" class="finput" id="cycle-length" value="28" min="21" max="45"></div>
+        <div class="fg"><label class="flabel" id="pl-lbl">🩸 Durée des règles (jours)</label><input type="number" class="finput" id="period-length" value="5" min="2" max="10"></div>
+        <button class="btn-p" id="btn-start" onclick="saveSettings()">✨ Commencer</button>
+      </div>
+    </div>
+    <div id="dash-sec" style="display:none">
+      <div class="today-banner" id="today-banner"><div class="bicon" id="bicon">🌸</div><div><div class="btitle" id="btitle">—</div><div class="bdesc" id="bdesc">—</div></div></div>
+      <div class="ring-c"><div class="ring-w">
+        <svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="#FCE4EC" stroke-width="15"/><circle cx="85" cy="85" r="70" fill="none" stroke="url(#rg)" stroke-width="15" stroke-linecap="round" id="ring-prog" stroke-dasharray="440" stroke-dashoffset="440"/><defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#C2185B"/><stop offset="100%" style="stop-color:#E91E8C"/></linearGradient></defs></svg>
+        <div class="ring-center"><div class="ring-num" id="ring-day">1</div><div class="ring-lbl" id="ring-lbl">Jour</div><div class="ring-phase" id="ring-phase">—</div></div>
+      </div></div>
+      <div class="ov-grid">
+        <div class="ovc ovc-p"><div class="ov-icon">🩸</div><div class="ov-val" id="nxt-p">—</div><div class="ov-lbl" id="lbl-np">Prochaines règles</div></div>
+        <div class="ovc ovc-o"><div class="ov-icon">🥚</div><div class="ov-val" id="nxt-o">—</div><div class="ov-lbl" id="lbl-no">Ovulation</div></div>
+        <div class="ovc ovc-f"><div class="ov-icon">🌿</div><div class="ov-val" id="fert-d">—</div><div class="ov-lbl" id="lbl-fd">Jours fertiles</div></div>
+        <div class="ovc ovc-s"><div class="ov-icon">🛡️</div><div class="ov-val" id="safe-d">—</div><div class="ov-lbl" id="lbl-sd">Jours sûrs</div></div>
+      </div>
+      <div class="ibox"><div class="ibox-icon">⚠️</div><div class="ibox-text" id="med-warn">—</div></div>
+      <button class="btn-s" id="btn-reset" onclick="resetApp()">🔄 Réinitialiser</button>
+
+      <!-- REWARDED AD CARD -->
+      <div class="card" id="rewarded-card" style="display:none; margin-top:10px;">
+        <div class="card-title" style="font-size:1rem;">🎁 <span id="rwd-title">Soutenir FleurApp</span></div>
+        <div class="card-sub" id="rwd-sub">Gade yon ti videyo pou sipòte app la gratis</div>
+        <button class="rewarded-btn" onclick="showRewardedAd()">
+          <span class="rewarded-btn-icon">▶️</span>
+          <div style="flex:1;">
+            <div id="rwd-btn-title">Gade yon videyo</div>
+            <div style="font-size:.75rem;opacity:.85;" id="rwd-btn-sub">30 segonn · Sipòte app la gratis</div>
+          </div>
+          <span class="premium-badge">🎁</span>
+        </button>
+        <div class="rewarded-progress" id="rwd-progress">
+          <div class="rp-title" id="rwd-prog-title">⏳ Videyo ap jwe...</div>
+          <div class="rp-bar-wrap"><div class="rp-bar" id="rwd-bar"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="section" id="tab-calendar">
+    <div class="sh"><div class="stitle">📅 <span id="cal-title">Calendrier</span></div><div class="ssub" id="cal-sub">Visualisez votre cycle</div></div>
+    <div class="card">
+      <div class="cal-hdr"><button class="cal-nav" onclick="changeMonth(-1)">‹</button><div class="cal-month" id="cal-lbl">—</div><button class="cal-nav" onclick="changeMonth(1)">›</button></div>
+      <div class="cg" id="cal-hds"></div>
+      <div class="cg" id="cal-days" style="margin-top:3px;"></div>
+      <div class="legend">
+        <div class="li"><div class="ldot period"></div><span id="leg-p">Règles</span></div>
+        <div class="li"><div class="ldot ovulation"></div><span id="leg-o">Ovulation</span></div>
+        <div class="li"><div class="ldot fertile"></div><span id="leg-f">Fertile</span></div>
+        <div class="li"><div class="ldot safe"></div><span id="leg-s">Faible risque</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FERTILITY -->
+  <div class="section" id="tab-fertility">
+    <div class="sh"><div class="stitle">🌿 <span id="fert-title">Fertilité</span></div><div class="ssub" id="fert-sub">Guide complet</div></div>
+    <div id="fert-phases"></div>
+    <div class="ibox"><div class="ibox-icon">💡</div><div class="ibox-text" id="meth-info">—</div></div>
+  </div>
+
+  <!-- SYMPTOMS -->
+  <div class="section" id="tab-symptoms">
+    <div class="sh"><div class="stitle">💊 <span id="symp-title">Symptômes</span></div><div class="ssub" id="symp-sub">—</div></div>
+    <div class="card">
+      <div class="card-title" style="font-size:1rem;" id="today-lbl">Aujourd'hui</div>
+      <div class="card-sub" id="symp-date">—</div>
+      <div class="symp-grid" id="symp-grid"></div>
+      <div class="pain-card">
+        <div class="pain-lbl" id="pain-lbl">Niveau de douleur</div>
+        <input type="range" class="pain-slider" id="pain-level" min="0" max="10" value="0" oninput="document.getElementById('pain-val').textContent=this.value">
+        <div class="pain-lvls"><span id="pain-none">0 – Aucune</span><span id="pain-val">0</span><span id="pain-intense">10 – Intense</span></div>
+      </div>
+      <div class="fg"><label class="flabel" id="notes-lbl">📝 Notes</label><textarea class="notes-area" id="notes-inp" placeholder="..."></textarea></div>
+      <button class="btn-p" id="btn-save-s" onclick="saveSymptoms()">💾 Sauvegarder</button>
+    </div>
+  </div>
+
+  <!-- SMS D'AMOUR -->
+  <div class="section" id="tab-sms">
+    <div class="sh"><div class="stitle">💌 <span id="sms-title">SMS d'Amour</span></div><div class="ssub" id="sms-sub">Copie et envoie à qui tu aimes</div></div>
+    <div class="sms-filters" id="sms-filters"></div>
+    <div id="sms-list"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="section" id="tab-settings">
+    <div class="sh"><div class="stitle">⚙️ <span id="set-title">Réglages</span></div><div class="ssub" id="set-sub">—</div></div>
+
+    <div class="card">
+      <div class="card-title" style="font-size:1rem;">🌍 <span id="lang-title">Langue / Lang / Language</span></div>
+      <div class="lang-opts">
+        <div class="lang-opt" id="lo-fr" onclick="setLang('fr')"><span class="lang-flag">🇫🇷</span><span class="lang-name">Français</span></div>
+        <div class="lang-opt" id="lo-ht" onclick="setLang('ht')"><span class="lang-flag">🇭🇹</span><span class="lang-name">Kreyòl</span></div>
+        <div class="lang-opt" id="lo-en" onclick="setLang('en')"><span class="lang-flag">🇺🇸</span><span class="lang-name">English</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="font-size:1rem;" id="notif-title">🔔 Notifications</div>
+      <div class="card-sub" id="notif-sub">Rappels importants</div>
+      <div class="nrow"><div><div class="ntitle" id="n1t">🩸 Rappel règles</div><div class="ndesc" id="n1d">2 jours avant</div></div><label class="toggle"><input type="checkbox" checked><div class="tslider"></div></label></div>
+      <div class="nrow"><div><div class="ntitle" id="n2t">🌿 Fenêtre fertile</div><div class="ndesc" id="n2d">Début fenêtre</div></div><label class="toggle"><input type="checkbox" checked><div class="tslider"></div></label></div>
+      <div class="nrow"><div><div class="ntitle" id="n3t">🥚 Ovulation</div><div class="ndesc" id="n3d">Jour d'ovulation</div></div><label class="toggle"><input type="checkbox" checked><div class="tslider"></div></label></div>
+      <div class="nrow"><div><div class="ntitle" id="n4t">📝 Symptômes</div><div class="ndesc" id="n4d">Chaque soir</div></div><label class="toggle"><input type="checkbox"><div class="tslider"></div></label></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="font-size:1rem;" id="upd-title">🔄 Mettre à jour le cycle</div>
+      <div class="fg"><label class="flabel" id="u1l">📅 Nouvelles dernières règles</label><input type="date" class="finput" id="upd-p"></div>
+      <div class="fg"><label class="flabel" id="u2l">🔄 Durée cycle</label><input type="number" class="finput" id="upd-c" min="21" max="45"></div>
+      <div class="fg"><label class="flabel" id="u3l">🩸 Durée règles</label><input type="number" class="finput" id="upd-pl" min="2" max="10"></div>
+      <button class="btn-p" id="btn-upd" onclick="updateSettings()">✅ Mettre à jour</button>
+    </div>
+
+    <div class="card">
+      <div class="pav">🌸</div>
+      <div class="pname" id="p-name">FleurApp</div>
+      <div class="pemail" id="p-email">Swivi Sik · Suivi Cycle</div>
+      <div class="stats-g">
+        <div class="sbox"><div class="sv" id="st-c">28</div><div class="sl2" id="st-l1">Jours/cycle</div></div>
+        <div class="sbox"><div class="sv" id="st-p">5</div><div class="sl2" id="st-l2">Jours règles</div></div>
+        <div class="sbox"><div class="sv" id="st-t">0</div><div class="sl2" id="st-l3">Entrées</div></div>
+      </div>
+      <button class="btn-s" id="btn-lo" style="display:none;">🚪</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ===== ADMOB BANNER AD ===== -->
+<div class="admob-banner-wrap" id="admob-banner">
+  <ins class="adsbygoogle"
+       style="display:inline-block;width:320px;height:50px"
+       data-ad-client="ca-app-pub-2624571603613604"
+       data-ad-slot="5155379166"></ins>
+</div>
+
+<script>
+// =================== TRANSLATIONS ===================
+const T = {
+  fr:{
+    tabs:['Accueil','Agenda','Fertilité','Symptômes','SMS 💌','Réglages'],
+    hdrSub:'Suivi de Cycle',
+    stActive:'Actif ✓', stCfg:'À configurer',
+    setupTitle:'🌸 Bienvenue!', setupSub:'Configurez votre cycle pour commencer',
+    lpLbl:'📅 Date des dernières règles', clLbl:'🔄 Durée du cycle (jours)', plLbl:'🩸 Durée des règles (jours)',
+    btnStart:'✨ Commencer', btnReset:'🔄 Réinitialiser', btnUpd:'✅ Mettre à jour',
+    dayLbl:'Jour',
+    ban:{period:{title:'🩸 Règles en cours',desc:'Prends soin de toi. Risque de grossesse très faible.'},fertile:{title:'🌿 Fenêtre fertile',desc:'Risque de grossesse élevé. Sois prudente.'},ovulation:{title:'🥚 Jour d\'ovulation',desc:'Risque de grossesse TRÈS élevé aujourd\'hui !'},safe:{title:'🛡️ Jour à faible risque',desc:'Risque de grossesse faible. Période relativement sûre.'},unknown:{title:'🌸 Configurez votre cycle',desc:'Entrez vos données pour voir vos prévisions.'}},
+    phases:[
+      {t:'Règles',d:'Jours 1–{pl}',desc:'Risque de grossesse très faible. Prenez soin de vous.',r:'Risque très faible',rc:'risk-low'},
+      {t:'Phase post-règles',d:'Jours {pl1}–{ov5}',desc:'Phase la plus sûre. L\'ovulation n\'a pas encore eu lieu.',r:'Risque minimal',rc:'risk-min'},
+      {t:'Fenêtre fertile',d:'Jours {ov4}–{ov1}',desc:'Spermatozoïdes survivent 5 jours. Risque élevé. Évitez les rapports si vous ne voulez pas tomber enceinte.',r:'Risque élevé',rc:'risk-high'},
+      {t:'Ovulation',d:'Jour {ov}',desc:'Risque maximal de grossesse. L\'ovule est libéré et peut être fécondé.',r:'Risque TRÈS élevé',rc:'risk-vhigh'},
+      {t:'Phase lutéale',d:'Jours {ov1}–{cl}',desc:'Le risque diminue progressivement. Le corps se prépare pour les prochaines règles.',r:'Risque faible',rc:'risk-low'}
+    ],
+    phaseCls:['period','safe','fertile','ovulation','safe'],phaseIcons:['🩸','🛡️','🌿','🥚','🛡️'],
+    symptoms:[{i:'😣',l:'Crampes'},{i:'😴',l:'Fatigue'},{i:'😔',l:'Humeur'},{i:'🤕',l:'Mal de tête'},{i:'🫃',l:'Douleur ventre'},{i:'💔',l:'Douleur seins'},{i:'🤢',l:'Nausée'},{i:'😤',l:'Acné'},{i:'⚡',l:'Énergie+'}],
+    painLbl:'Niveau de douleur', pNone:'0 – Aucune', pIntense:'10 – Intense',
+    notesLbl:'📝 Notes', notesPH:'Comment vous sentez-vous?',
+    btnSave:'💾 Sauvegarder', saved:'✅ Symptômes sauvegardés!',
+    todayLbl:'Aujourd\'hui',
+    calTitle:'Calendrier', calSub:'Visualisez votre cycle',
+    legP:'Règles', legO:'Ovulation', legF:'Fertile', legS:'Faible risque',
+    months:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],
+    days:['D','L','M','M','J','V','S'],
+    fertTitle:'Fertilité', fertSub:'Guide complet de votre cycle',
+    sympTitle:'Symptômes', sympSub:'Suivez comment vous vous sentez',
+    smsTitle:'SMS d\'Amour 💌', smsSub:'Copiez et envoyez à la personne que vous aimez',
+    setTitle:'Réglages', setSub:'Personnalisez votre expérience',
+    notifTitle:'🔔 Notifications', notifSub:'Rappels importants',
+    n1t:'🩸 Rappel règles',n1d:'2 jours avant',n2t:'🌿 Fenêtre fertile',n2d:'Début de la fenêtre',n3t:'🥚 Ovulation',n3d:'Jour d\'ovulation',n4t:'📝 Symptômes',n4d:'Chaque soir',
+    updTitle:'🔄 Mettre à jour le cycle', u1:'📅 Nouvelles dernières règles', u2:'🔄 Durée cycle', u3:'🩸 Durée règles',
+    sl1:'Jours/cycle', sl2:'Jours règles', sl3:'Entrées',
+    btnLo:'🚪 Se déconnecter',
+    warn:'Cette app est un guide informatif. Pour une contraception fiable, consultez un médecin.',
+    methInfo:'Méthode du calendrier basée sur un cycle régulier. Les cycles irréguliers réduisent la fiabilité.',
+    lblNp:'Prochaines règles', lblNo:'Ovulation', lblFd:'Jours fertiles', lblSd:'Jours sûrs',
+    smsCats:['Tous','Romantique','Tendresse','Passion','Doux','Spécial'],
+    catLabels:{romantic:'Romantique',tendresse:'Tendresse',passion:'Passion',doux:'Doux',special:'Spécial'},
+    copied:'✅ Copié dans le presse-papiers!',
+    copyBtn:'📋 Copier', copiedBtn:'✅ Copié!',
+    langTitle:'🌍 Langue / Lang / Language',
+  },
+  ht:{
+    tabs:['Akèy','Kalandriye','Fètilite','Sentom','SMS 💌','Reyajman'],
+    hdrSub:'Swivi Sik Manstyèl',
+    stActive:'Aktif ✓', stCfg:'Pou konfigure',
+    setupTitle:'🌸 Byenveni!', setupSub:'Konfigure sik ou pou kòmanse',
+    lpLbl:'📅 Dat dènye règ ou', clLbl:'🔄 Dire sik (jou)', plLbl:'🩸 Dire règ (jou)',
+    btnStart:'✨ Kòmanse', btnReset:'🔄 Rekòmanse', btnUpd:'✅ Mete ajou',
+    dayLbl:'Jou',
+    ban:{period:{title:'🩸 Règ ap koule',desc:'Pran swen tèt ou. Risk ansent trè ba.'},fertile:{title:'🌿 Fenèt fètil',desc:'Gwo risk pou vin ansent. Fè atansyon.'},ovulation:{title:'🥚 Jou ovulasyon',desc:'TRÈZÒ gwo risk pou vin ansent jodi a!'},safe:{title:'🛡️ Jou ba risk',desc:'Risk ansent ba. Peryòd ki pi an sekirite.'},unknown:{title:'🌸 Konfigure sik ou',desc:'Antre done ou pou wè prévizyon yo.'}},
+    phases:[
+      {t:'Règ',d:'Jou 1–{pl}',desc:'Risk ansent trè ba. Pran swen tèt ou.',r:'Risk trè ba',rc:'risk-low'},
+      {t:'Apre règ',d:'Jou {pl1}–{ov5}',desc:'Faz ki pi an sekirite. Ovulasyon pa rive ankò.',r:'Risk minimal',rc:'risk-min'},
+      {t:'Fenèt fètil',d:'Jou {ov4}–{ov1}',desc:'Espèm ka siviv 5 jou. Gwo risk pou vin ansent. Evite rapò seksyèl si ou pa vle ansent.',r:'Risk wo',rc:'risk-high'},
+      {t:'Ovulasyon',d:'Jou {ov}',desc:'Pi gwo risk pou vin ansent. Ovil la lib epi ka fètilize.',r:'Risk TRÈZÒ',rc:'risk-vhigh'},
+      {t:'Apre ovulasyon',d:'Jou {ov1}–{cl}',desc:'Risk diminye. Kò ou ap prepare pou règ pwochen.',r:'Risk ba',rc:'risk-low'}
+    ],
+    phaseCls:['period','safe','fertile','ovulation','safe'],phaseIcons:['🩸','🛡️','🌿','🥚','🛡️'],
+    symptoms:[{i:'😣',l:'Kram'},{i:'😴',l:'Fatig'},{i:'😔',l:'Imyè'},{i:'🤕',l:'Maltèt'},{i:'🫃',l:'Doulè vant'},{i:'💔',l:'Doulè tete'},{i:'🤢',l:'Kè plen'},{i:'😤',l:'Akne'},{i:'⚡',l:'Enèji+'}],
+    painLbl:'Nivo doulè', pNone:'0 – Okenn', pIntense:'10 – Entans',
+    notesLbl:'📝 Nòt', notesPH:'Ki jan ou santi ou?',
+    btnSave:'💾 Sovegade', saved:'✅ Sentom sovegade!',
+    todayLbl:'Jodi a',
+    calTitle:'Kalandriye', calSub:'Wè sik ou sou kalandriye',
+    legP:'Règ', legO:'Ovulasyon', legF:'Fètil', legS:'Ba risk',
+    months:['Janvye','Fevriye','Mas','Avril','Me','Jen','Jiyè','Out','Septanm','Oktòb','Novanm','Desanm'],
+    days:['Di','Li','Ma','Me','Je','Ve','Sa'],
+    fertTitle:'Fètilite', fertSub:'Gid konplè sik ou',
+    sympTitle:'Sentom', sympSub:'Swivi ki jan ou santi ou',
+    smsTitle:'SMS Lanmou 💌', smsSub:'Kopye epi voye bay moun ou renmen an',
+    setTitle:'Reyajman', setSub:'Pèsonalize eksperyans ou',
+    notifTitle:'🔔 Notifikasyon', notifSub:'Rapèl enpòtan',
+    n1t:'🩸 Rapèl règ',n1d:'2 jou avan',n2t:'🌿 Fenèt fètil',n2d:'Kòmansman fenèt la',n3t:'🥚 Ovulasyon',n3d:'Jou ovulasyon',n4t:'📝 Sentom',n4d:'Chak aswè',
+    updTitle:'🔄 Mete ajou sik ou', u1:'📅 Nouvo dat dènye règ', u2:'🔄 Dire sik', u3:'🩸 Dire règ',
+    sl1:'Jou/sik', sl2:'Jou règ', sl3:'Antre',
+    btnLo:'🚪 Dekonekte',
+    warn:'App sa a se yon gid enfòmatif. Pou yon pwoteksyon serye, wè yon doktè.',
+    methInfo:'Metòd kalandriye baze sou sik regilye. Sik iregilye redui fiabilite.',
+    lblNp:'Pwochen règ', lblNo:'Ovulasyon', lblFd:'Jou fètil', lblSd:'Jou an sekirite',
+    smsCats:['Tout','Romantik','Tandres','Pasyon','Dous','Espesyal'],
+    catLabels:{romantic:'Romantik',tendresse:'Tandres',passion:'Pasyon',doux:'Dous',special:'Espesyal'},
+    copied:'✅ Kopye nan clipboard!',
+    copyBtn:'📋 Kopye', copiedBtn:'✅ Kopye!',
+    langTitle:'🌍 Langue / Lang / Language',
+  },
+  en:{
+    tabs:['Home','Calendar','Fertility','Symptoms','SMS 💌','Settings'],
+    hdrSub:'Cycle Tracker',
+    stActive:'Active ✓', stCfg:'Setup required',
+    setupTitle:'🌸 Welcome!', setupSub:'Set up your cycle to get started',
+    lpLbl:'📅 Last period date', clLbl:'🔄 Cycle length (days)', plLbl:'🩸 Period length (days)',
+    btnStart:'✨ Get Started', btnReset:'🔄 Reset', btnUpd:'✅ Update',
+    dayLbl:'Day',
+    ban:{period:{title:'🩸 Period in progress',desc:'Take care of yourself. Very low pregnancy risk.'},fertile:{title:'🌿 Fertile window',desc:'High pregnancy risk. Be careful.'},ovulation:{title:'🥚 Ovulation day',desc:'VERY HIGH pregnancy risk today!'},safe:{title:'🛡️ Low-risk day',desc:'Low pregnancy risk. Relatively safe period.'},unknown:{title:'🌸 Set up your cycle',desc:'Enter your data to see your forecast.'}},
+    phases:[
+      {t:'Period',d:'Days 1–{pl}',desc:'Very low pregnancy risk. Take care of yourself.',r:'Very low risk',rc:'risk-low'},
+      {t:'Post-period',d:'Days {pl1}–{ov5}',desc:'Safest phase. Ovulation hasn\'t happened yet.',r:'Minimal risk',rc:'risk-min'},
+      {t:'Fertile window',d:'Days {ov4}–{ov1}',desc:'Sperm survive 5 days. High pregnancy risk. Avoid intercourse if you don\'t want to get pregnant.',r:'High risk',rc:'risk-high'},
+      {t:'Ovulation',d:'Day {ov}',desc:'Maximum pregnancy risk. The egg is released and can be fertilized.',r:'VERY HIGH risk',rc:'risk-vhigh'},
+      {t:'Luteal phase',d:'Days {ov1}–{cl}',desc:'Risk decreases gradually. Your body prepares for next period.',r:'Low risk',rc:'risk-low'}
+    ],
+    phaseCls:['period','safe','fertile','ovulation','safe'],phaseIcons:['🩸','🛡️','🌿','🥚','🛡️'],
+    symptoms:[{i:'😣',l:'Cramps'},{i:'😴',l:'Fatigue'},{i:'😔',l:'Mood'},{i:'🤕',l:'Headache'},{i:'🫃',l:'Belly pain'},{i:'💔',l:'Breast pain'},{i:'🤢',l:'Nausea'},{i:'😤',l:'Acne'},{i:'⚡',l:'Energy+'}],
+    painLbl:'Pain level', pNone:'0 – None', pIntense:'10 – Intense',
+    notesLbl:'📝 Notes', notesPH:'How are you feeling?',
+    btnSave:'💾 Save', saved:'✅ Symptoms saved!',
+    todayLbl:'Today',
+    calTitle:'Calendar', calSub:'Visualize your cycle',
+    legP:'Period', legO:'Ovulation', legF:'Fertile', legS:'Low risk',
+    months:['January','February','March','April','May','June','July','August','September','October','November','December'],
+    days:['S','M','T','W','T','F','S'],
+    fertTitle:'Fertility', fertSub:'Complete cycle guide',
+    sympTitle:'Symptoms', sympSub:'Track how you feel',
+    smsTitle:'Love Messages 💌', smsSub:'Copy and send to the one you love',
+    setTitle:'Settings', setSub:'Customize your experience',
+    notifTitle:'🔔 Notifications', notifSub:'Important reminders',
+    n1t:'🩸 Period reminder',n1d:'2 days before',n2t:'🌿 Fertile window',n2d:'Start of window',n3t:'🥚 Ovulation',n3d:'Ovulation day',n4t:'📝 Symptoms',n4d:'Every evening',
+    updTitle:'🔄 Update cycle', u1:'📅 New last period date', u2:'🔄 Cycle length', u3:'🩸 Period length',
+    sl1:'Days/cycle', sl2:'Period days', sl3:'Entries',
+    btnLo:'🚪 Sign out',
+    warn:'This app is an informational guide. For reliable contraception, consult a doctor.',
+    methInfo:'Calendar method based on a regular cycle. Irregular cycles reduce reliability.',
+    lblNp:'Next period', lblNo:'Ovulation', lblFd:'Fertile days', lblSd:'Safe days',
+    smsCats:['All','Romantic','Tender','Passion','Sweet','Special'],
+    catLabels:{romantic:'Romantic',tendresse:'Tender',passion:'Passion',doux:'Sweet',special:'Special'},
+    copied:'✅ Copied to clipboard!',
+    copyBtn:'📋 Copy', copiedBtn:'✅ Copied!',
+    langTitle:'🌍 Langue / Lang / Language',
+  }
+};
+
+// =================== SMS DATABASE ===================
+const SMS = [
+  {c:'romantic',fr:'Chaque matin je me réveille avec le sourire rien qu\'en pensant à toi. Tu es ma meilleure raison de sourire. 🌸💕',ht:'Chak maten mwen leve ak yon souri jis panse ak ou. Ou se pi bon rezon mwen pou souri. 🌸💕',en:'Every morning I wake up smiling just thinking about you. You are my best reason to smile. 🌸💕'},
+  {c:'romantic',fr:'Si l\'amour était une fleur, tu serais la plus belle du jardin de mon cœur. Je t\'aime infiniment. 🌹❤️',ht:'Si lanmou ta yon flè, ou ta pi bèl nan jaden kè mwen. Mwen renmen ou san finisman. 🌹❤️',en:'If love were a flower, you would be the most beautiful in my heart\'s garden. I love you infinitely. 🌹❤️'},
+  {c:'romantic',fr:'Dans tes yeux, j\'ai trouvé ma maison. Dans tes bras, j\'ai trouvé ma paix. Tu es tout pour moi. 💑✨',ht:'Nan je ou mwen jwenn kay mwen. Nan bra ou mwen jwenn lapè mwen. Ou se tout pou mwen. 💑✨',en:'In your eyes I found my home. In your arms I found my peace. You are everything to me. 💑✨'},
+  {c:'romantic',fr:'Avec toi, chaque instant devient un souvenir précieux que je garderai toute ma vie. Merci d\'exister. 🥰💝',ht:'Avèk ou, chak moman vin yon souvni presye. Mèsi dèske ou egziste. 🥰💝',en:'With you, every moment becomes a precious memory I\'ll keep all my life. Thank you for existing. 🥰💝'},
+  {c:'romantic',fr:'Je pourrais passer l\'éternité à te regarder sourire. Tu illumines ma vie comme le soleil illumine le monde. ☀️💛',ht:'Mwen ta ka pase letènite ap gade ou souri. Ou klere lavi mwen tankou solèy klere mond lan. ☀️💛',en:'I could spend eternity watching you smile. You light up my life like the sun lights the world. ☀️💛'},
+  {c:'tendresse',fr:'Même quand je ne dis rien, je pense à toi. Même quand tu es loin, tu es dans mon cœur. 💓🌙',ht:'Menm lè mwen pa di anyen, mwen panse ak ou. Menm lè ou lwen, ou nan kè mwen. 💓🌙',en:'Even when I say nothing, I think of you. Even when you\'re far away, you\'re in my heart. 💓🌙'},
+  {c:'tendresse',fr:'Je n\'ai pas besoin de grand-chose pour être heureuse : juste ton sourire, ta voix, ta présence. 🤗💞',ht:'Mwen pa bezwen anpil pou m kontan: jis souri ou, vwa ou, epi prezans ou. 🤗💞',en:'I don\'t need much to be happy: just your smile, your voice, your presence. 🤗💞'},
+  {c:'tendresse',fr:'Tu es la douceur dans mes journées difficiles et la joie dans mes jours heureux. Je t\'aime. 🌸🩷',ht:'Ou se dousè nan jou difisil mwen yo ak kè kontan nan jou kontan mwen yo. Mwen renmen ou. 🌸🩷',en:'You are the sweetness in my hard days and the joy in my happy ones. I love you. 🌸🩷'},
+  {c:'tendresse',fr:'Je t\'envoie ce message juste pour te rappeler que tu es précieux/précieuse pour moi et que je t\'aime. 💌💗',ht:'Mwen voye mesaj sa a jis pou raple ou ke ou presye pou mwen epi mwen renmen ou. 💌💗',en:'Sending you this message just to remind you that you are precious to me and I love you. 💌💗'},
+  {c:'tendresse',fr:'Si je pouvais te donner une chose, ce serait la capacité de te voir à travers mes yeux. Tu es incroyable. 🫶✨',ht:'Si mwen ta ka ba ou yon bagay, se kapasité pou ou wè tèt ou atravè je mwen. Ou ekstraòdinè. 🫶✨',en:'If I could give you one thing, it would be the ability to see yourself through my eyes. You\'re incredible. 🫶✨'},
+  {c:'passion',fr:'Il n\'y a pas assez de mots pour décrire ce que tu me fais ressentir. Mon cœur bat plus fort à chaque pensée de toi. 💘🔥',ht:'Pa gen ase mo pou dekri sa ou fè mwen santi. Kè mwen bat pi fò chak fwa mwen panse ak ou. 💘🔥',en:'There aren\'t enough words to describe what you make me feel. My heart beats faster with every thought of you. 💘🔥'},
+  {c:'passion',fr:'Tu es mon addiction préférée. Je ne me lasserai jamais de toi, de ton rire, de ta présence. Jamais. 😍🌹',ht:'Ou se addiksyon favori mwen. Mwen pap janm bouke ak ou, rire ou, prezans ou. Janm. 😍🌹',en:'You are my favorite addiction. I will never get tired of you, your laugh, your presence. Never. 😍🌹'},
+  {c:'passion',fr:'Chaque fois que je te vois, c\'est comme si c\'était la première fois. Tu m\'émerveilles encore et encore. 💫❤️‍🔥',ht:'Chak fwa mwen wè ou, se tankou se premye fwa. Ou toujou etonnen mwen. 💫❤️‍🔥',en:'Every time I see you, it feels like the first time. You amaze me over and over again. 💫❤️‍🔥'},
+  {c:'doux',fr:'Bonjour mon soleil! J\'espère que ta journée sera aussi belle que ton sourire. Je pense à toi. ☀️😊',ht:'Bonjou solèy mwen! Mwen espere jounen ou ap bèl tankou souri ou. Mwen panse ak ou. ☀️😊',en:'Good morning my sunshine! I hope your day is as beautiful as your smile. Thinking of you. ☀️😊'},
+  {c:'doux',fr:'Bonsoir ma chérie. Dors bien et sache que tu es dans mes pensées même dans mes rêves. 🌙💫',ht:'Bonswa chèri mwen. Dòmi byen epi konnen ou nan panse mwen menm nan rèv mwen. 🌙💫',en:'Good evening my dear. Sleep well and know you\'re in my thoughts even in my dreams. 🌙💫'},
+  {c:'doux',fr:'Je t\'envoie un câlin virtuel parce que tu mérites d\'être serrée très fort en ce moment. 🤗💗',ht:'Mwen voye yon abras vityèl paske ou merite pou yo sere ou fò anpil kounye a. 🤗💗',en:'Sending you a virtual hug because you deserve to be held tight right now. 🤗💗'},
+  {c:'doux',fr:'Rien que de savoir que tu existes quelque part me rend heureux. Continue d\'être toi, c\'est parfait. 🌸💕',ht:'Jis konnen ou egziste kèlkepat fè mwen kontan. Kontinye etrè ou menm, sa pafè. 🌸💕',en:'Just knowing you exist somewhere makes me happy. Keep being you, it\'s perfect. 🌸💕'},
+  {c:'special',fr:'Tu n\'es pas parfaite, je ne suis pas parfait(e), mais ensemble nous sommes parfaits. C\'est tout ce qui compte. 💑💖',ht:'Ou pa pafè, mwen pa pafè, men ansanm nou pafè. Se sa ki enpòtan. 💑💖',en:'You\'re not perfect, I\'m not perfect, but together we are perfect. That\'s all that matters. 💑💖'},
+  {c:'special',fr:'Je remercie l\'univers chaque jour de t\'avoir mis sur mon chemin. Tu as changé ma vie pour le mieux. 🙏🌟',ht:'Mwen remèsye inivè a chak jou dèske li mete ou sou chimen mwen. Ou chanje lavi mwen pou pi bon. 🙏🌟',en:'I thank the universe every day for putting you in my path. You changed my life for the better. 🙏🌟'},
+  {c:'special',fr:'Merci d\'être la personne qui me comprend sans que j\'aie besoin d\'expliquer. C\'est rare et précieux. 🫶🌸',ht:'Mèsi dèske ou se moun ki konprann mwen san mwen pa bezwen eksplike. Sa ra epi presye. 🫶🌸',en:'Thank you for being the person who understands me without needing an explanation. That\'s rare and precious. 🫶🌸'},
+  {c:'special',fr:'Quand je serai vieux/vieille, je veux me souvenir de tes yeux, ton rire et la chaleur de ta présence. 👴👵💕',ht:'Lè mwen ap vye, mwen vle sonje je ou, rire ou ak chalè prezans ou. Ou pa bliyab. 👴👵💕',en:'When I\'m old, I want to remember your eyes, your laugh and the warmth of your presence. You\'re unforgettable. 👴👵💕'},
+];
+
+// =================== STATE ===================
+let lang='fr', user=null;
+let ud={lastPeriod:null,cycleLength:28,periodLength:5,symptoms:{},configured:false};
+let calY, calM, activeSymp=new Set(), smsFilter='all', smsFavs=new Set();
+const LANG_ICONS={fr:'🇫🇷 FR',ht:'🇭🇹 HT',en:'🇺🇸 EN'};
+const LANG_ORDER=['fr','ht','en'];
+
+// =================== AUTH ===================
+// =================== AUTO START (no login) ===================
+function save(){localStorage.setItem('fleur_data',JSON.stringify(ud));}
+
+function startApp(){
+  user={name:'FleurApp',email:'local'};
+  const saved=localStorage.getItem('fleur_data');
+  if(saved)ud=JSON.parse(saved);
+  else ud={lastPeriod:null,cycleLength:28,periodLength:5,symptoms:{},configured:false};
+  const sl=localStorage.getItem('fleur_lang');
+  if(sl)lang=sl;
+  const today=new Date();calY=today.getFullYear();calM=today.getMonth();
+  applyLang();
+  if(ud.configured)showDash();else showSetup();
+}
+
+// Start immediately when page loads
+window.addEventListener('DOMContentLoaded', startApp);
+
+// =================== LANGUAGE ===================
+function setLang(l){
+  lang=l;
+  localStorage.setItem('fleur_lang',l);
+  document.getElementById('lang-ind').textContent=LANG_ICONS[l];
+  document.getElementById('lo-fr').classList.toggle('sel',l==='fr');
+  document.getElementById('lo-ht').classList.toggle('sel',l==='ht');
+  document.getElementById('lo-en').classList.toggle('sel',l==='en');
+  applyLang();
+}
+function cycleLang(){const i=LANG_ORDER.indexOf(lang);setLang(LANG_ORDER[(i+1)%3]);}
+function tl(k){return T[lang][k]||T.fr[k]||k;}
+
+function applyLang(){
+  const L=T[lang];
+  // tabs
+  document.querySelectorAll('.tlbl').forEach((el,i)=>{el.textContent=L.tabs[i]||'';});
+  document.getElementById('hdr-sub').textContent=L.hdrSub;
+  document.getElementById('setup-title').textContent=L.setupTitle;
+  document.getElementById('setup-sub').textContent=L.setupSub;
+  document.getElementById('lp-lbl').textContent=L.lpLbl;
+  document.getElementById('cl-lbl').textContent=L.clLbl;
+  document.getElementById('pl-lbl').textContent=L.plLbl;
+  document.getElementById('btn-start').textContent=L.btnStart;
+  document.getElementById('btn-reset').textContent=L.btnReset;
+  document.getElementById('btn-upd').textContent=L.btnUpd;
+  document.getElementById('ring-lbl').textContent=L.dayLbl;
+  document.getElementById('lbl-np').textContent=L.lblNp;
+  document.getElementById('lbl-no').textContent=L.lblNo;
+  document.getElementById('lbl-fd').textContent=L.lblFd;
+  document.getElementById('lbl-sd').textContent=L.lblSd;
+  document.getElementById('med-warn').textContent=L.warn;
+  document.getElementById('cal-title').textContent=L.calTitle;
+  document.getElementById('cal-sub').textContent=L.calSub;
+  document.getElementById('leg-p').textContent=L.legP;
+  document.getElementById('leg-o').textContent=L.legO;
+  document.getElementById('leg-f').textContent=L.legF;
+  document.getElementById('leg-s').textContent=L.legS;
+  document.getElementById('fert-title').textContent=L.fertTitle;
+  document.getElementById('fert-sub').textContent=L.fertSub;
+  document.getElementById('meth-info').textContent=L.methInfo;
+  document.getElementById('symp-title').textContent=L.sympTitle;
+  document.getElementById('symp-sub').textContent=L.sympSub;
+  document.getElementById('today-lbl').textContent=L.todayLbl;
+  document.getElementById('pain-lbl').textContent=L.painLbl;
+  document.getElementById('pain-none').textContent=L.pNone;
+  document.getElementById('pain-intense').textContent=L.pIntense;
+  document.getElementById('notes-lbl').textContent=L.notesLbl;
+  document.getElementById('notes-inp').placeholder=L.notesPH;
+  document.getElementById('btn-save-s').textContent=L.btnSave;
+  document.getElementById('sms-title').textContent=L.smsTitle;
+  document.getElementById('sms-sub').textContent=L.smsSub;
+  document.getElementById('set-title').textContent=L.setTitle;
+  document.getElementById('set-sub').textContent=L.setSub;
+  document.getElementById('notif-title').textContent=L.notifTitle;
+  document.getElementById('notif-sub').textContent=L.notifSub;
+  document.getElementById('n1t').textContent=L.n1t;document.getElementById('n1d').textContent=L.n1d;
+  document.getElementById('n2t').textContent=L.n2t;document.getElementById('n2d').textContent=L.n2d;
+  document.getElementById('n3t').textContent=L.n3t;document.getElementById('n3d').textContent=L.n3d;
+  document.getElementById('n4t').textContent=L.n4t;document.getElementById('n4d').textContent=L.n4d;
+  document.getElementById('upd-title').textContent=L.updTitle;
+  document.getElementById('u1l').textContent=L.u1;
+  document.getElementById('u2l').textContent=L.u2;
+  document.getElementById('u3l').textContent=L.u3;
+  document.getElementById('st-l1').textContent=L.sl1;
+  document.getElementById('st-l2').textContent=L.sl2;
+  document.getElementById('st-l3').textContent=L.sl3;
+  document.getElementById('btn-lo').textContent=L.btnLo;
+  document.getElementById('lang-title').textContent=L.langTitle;
+  document.getElementById('symp-date').textContent=fmtDate(new Date());
+  document.getElementById('lang-ind').textContent=LANG_ICONS[lang];
+  document.getElementById('lo-fr').classList.toggle('sel',lang==='fr');
+  document.getElementById('lo-ht').classList.toggle('sel',lang==='ht');
+  document.getElementById('lo-en').classList.toggle('sel',lang==='en');
+  renderSympGrid(); renderFertPhases(); renderCal(); renderSMS();
+  if(ud.configured)showDash();
+}
+
+// =================== CYCLE LOGIC ===================
+function getCycleDay(ref,tgt){const r=new Date(ref),t2=new Date(tgt);r.setHours(0,0,0,0);t2.setHours(0,0,0,0);const d=Math.floor((t2-r)/86400000);if(d<0)return null;return(d%ud.cycleLength)+1;}
+function getDayType(cd){if(!cd)return'unknown';const ov=ud.cycleLength-14;if(cd>=1&&cd<=ud.periodLength)return'period';if(cd>=ov-4&&cd<=ov-1)return'fertile';if(cd===ov)return'ovulation';return'safe';}
+function typeForDate(ds){if(!ud.lastPeriod)return'unknown';return getDayType(getCycleDay(ud.lastPeriod,ds));}
+function dUntilPeriod(){if(!ud.lastPeriod)return'?';const t2=new Date();t2.setHours(0,0,0,0);const r=new Date(ud.lastPeriod);r.setHours(0,0,0,0);const d=Math.floor((t2-r)/86400000);const rem=ud.cycleLength-(d%ud.cycleLength);return rem===ud.cycleLength?0:rem;}
+function dUntilOvul(){if(!ud.lastPeriod)return'?';const t2=new Date();t2.setHours(0,0,0,0);const r=new Date(ud.lastPeriod);r.setHours(0,0,0,0);const d=Math.floor((t2-r)/86400000);const cd=(d%ud.cycleLength)+1;const ov=ud.cycleLength-14;let rem=ov-cd;if(rem<0)rem+=ud.cycleLength;return rem;}
+function cntType(tp){let c=0;for(let d=1;d<=ud.cycleLength;d++)if(getDayType(d)===tp)c++;return c;}
+
+// =================== DASHBOARD ===================
+function showSetup(){document.getElementById('setup-sec').style.display='block';document.getElementById('dash-sec').style.display='none';document.getElementById('stxt').textContent=tl('stCfg');}
+function showDash(){
+  document.getElementById('setup-sec').style.display='none';document.getElementById('dash-sec').style.display='block';
+  document.getElementById('stxt').textContent=tl('stActive');document.getElementById('sdot').style.background='#A5D6A7';
+  const ts=new Date().toISOString().split('T')[0];const tp=typeForDate(ts);const cd=getCycleDay(ud.lastPeriod,ts);
+  document.getElementById('ring-prog').style.strokeDashoffset=440*(1-(cd||1)/ud.cycleLength);
+  document.getElementById('ring-day').textContent=cd||'?';document.getElementById('ring-lbl').textContent=tl('dayLbl');
+  const b=T[lang].ban[tp]||T[lang].ban.unknown;
+  document.getElementById('today-banner').className='today-banner '+tp;
+  document.getElementById('bicon').textContent={period:'🩸',fertile:'🌿',ovulation:'🥚',safe:'🛡️',unknown:'🌸'}[tp];
+  document.getElementById('btitle').textContent=b.title;document.getElementById('bdesc').textContent=b.desc;
+  document.getElementById('ring-phase').textContent=b.title.replace(/^[🩸🌿🥚🛡️🌸]\s*/,'');
+  const np=dUntilPeriod(),no=dUntilOvul();
+  const jStr=lang==='ht'?'Jodi':lang==='en'?'Today':'Auj.';
+  document.getElementById('nxt-p').textContent=np===0?jStr:'J-'+np;
+  document.getElementById('nxt-o').textContent=no===0?jStr:'J-'+no;
+  document.getElementById('fert-d').textContent=(cntType('fertile')+1)+'j';
+  document.getElementById('safe-d').textContent=cntType('safe')+'j';
+  document.getElementById('st-c').textContent=ud.cycleLength;
+  document.getElementById('st-p').textContent=ud.periodLength;
+  document.getElementById('st-t').textContent=Object.keys(ud.symptoms||{}).length;
+}
+
+function saveSettings(){
+  const lp=document.getElementById('last-period').value;
+  const cl=parseInt(document.getElementById('cycle-length').value);
+  const pl=parseInt(document.getElementById('period-length').value);
+  if(!lp){showToast('⚠️ '+tl('lpLbl'));return;}
+  ud.lastPeriod=lp;ud.cycleLength=cl;ud.periodLength=pl;ud.configured=true;save();showDash();renderCal();renderFertPhases();
+}
+function updateSettings(){
+  const lp=document.getElementById('upd-p').value;const cl=parseInt(document.getElementById('upd-c').value);const pl=parseInt(document.getElementById('upd-pl').value);
+  if(lp)ud.lastPeriod=lp;if(cl>=21&&cl<=45)ud.cycleLength=cl;if(pl>=2&&pl<=10)ud.periodLength=pl;
+  ud.configured=true;save();showDash();renderCal();renderFertPhases();showToast('✅ OK!');
+}
+function resetApp(){if(confirm(lang==='en'?'Reset?':lang==='ht'?'Rekòmanse?':'Réinitialiser?')){ud={lastPeriod:null,cycleLength:28,periodLength:5,symptoms:{},configured:false};save();showSetup();}}
+
+// =================== CALENDAR ===================
+function changeMonth(d){calM+=d;if(calM>11){calM=0;calY++;}if(calM<0){calM=11;calY--;}renderCal();}
+function renderCal(){
+  const L=T[lang];document.getElementById('cal-lbl').textContent=L.months[calM]+' '+calY;
+  const hds=document.getElementById('cal-hds');hds.innerHTML='';
+  L.days.forEach(d=>{const e=document.createElement('div');e.className='cdh';e.textContent=d;hds.appendChild(e);});
+  const cont=document.getElementById('cal-days');cont.innerHTML='';
+  const first=new Date(calY,calM,1).getDay(),total=new Date(calY,calM+1,0).getDate(),today=new Date();
+  for(let i=0;i<first;i++){const e=document.createElement('div');e.className='cd empty';cont.appendChild(e);}
+  for(let d=1;d<=total;d++){
+    const ds=`${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const tp=typeForDate(ds);const e=document.createElement('div');
+    let cls='cd';if(tp!=='unknown')cls+=' '+tp;
+    if(today.getFullYear()===calY&&today.getMonth()===calM&&today.getDate()===d)cls+=' today';
+    e.className=cls;e.textContent=d;cont.appendChild(e);
+  }
+}
+
+// =================== FERTILITY ===================
+function renderFertPhases(){
+  const cont=document.getElementById('fert-phases');const L=T[lang];
+  const cl=ud.cycleLength||28,pl=ud.periodLength||5,ov=cl-14;
+  cont.innerHTML='';
+  L.phases.forEach((p,i)=>{
+    const d=p.d.replace('{pl}',pl).replace('{pl1}',pl+1).replace('{ov5}',ov-5).replace('{ov4}',ov-4).replace('{ov1}',ov+1).replace('{ov}',ov).replace('{cl}',cl);
+    cont.innerHTML+=`<div class="pc ${L.phaseCls[i]}"><div class="pc-icon">${L.phaseIcons[i]}</div><div><div class="pc-title">${p.t}</div><div class="pc-days">${d}</div><div class="pc-desc">${p.desc}</div><span class="rbadge ${p.rc}">${p.r}</span></div></div>`;
+  });
+}
+
+// =================== SYMPTOMS ===================
+function renderSympGrid(){
+  const g=document.getElementById('symp-grid');g.innerHTML='';
+  const keys=['crampes','fatigue','humeur','tete','ventre','seins','nausee','acne','energie'];
+  T[lang].symptoms.forEach((s,i)=>{
+    const div=document.createElement('div');div.className='symp-btn'+(activeSymp.has(keys[i])?' active':'');
+    div.onclick=()=>{div.classList.toggle('active');if(div.classList.contains('active'))activeSymp.add(keys[i]);else activeSymp.delete(keys[i]);};
+    div.innerHTML=`<div class="si">${s.i}</div><div class="sl">${s.l}</div>`;g.appendChild(div);
+  });
+}
+function saveSymptoms(){
+  const today=new Date().toISOString().split('T')[0];
+  if(!ud.symptoms)ud.symptoms={};
+  ud.symptoms[today]={symptoms:Array.from(activeSymp),pain:document.getElementById('pain-level').value,notes:document.getElementById('notes-inp').value};
+  save();document.getElementById('st-t').textContent=Object.keys(ud.symptoms).length;showToast(tl('saved'));
+}
+
+// =================== SMS ===================
+const SMS_CATS=['all','romantic','tendresse','passion','doux','special'];
+function renderSMS(){
+  const L=T[lang];
+  // filters
+  const fb=document.getElementById('sms-filters');fb.innerHTML='';
+  SMS_CATS.forEach((cat,i)=>{
+    const btn=document.createElement('button');btn.className='fchip'+(smsFilter===cat?' active':'');
+    btn.textContent=L.smsCats[i];btn.onclick=()=>{smsFilter=cat;renderSMS();};fb.appendChild(btn);
+  });
+  // list
+  const list=document.getElementById('sms-list');list.innerHTML='';
+  const filtered=SMS.filter(s=>smsFilter==='all'||s.c===smsFilter);
+  filtered.forEach((sms)=>{
+    const idx=SMS.indexOf(sms);const isFav=smsFavs.has(idx);
+    const catLabel=L.catLabels[sms.c]||sms.c;const txt=sms[lang]||sms.fr;
+    const card=document.createElement('div');card.className='sms-card';
+    card.innerHTML=`<div class="sms-cat">${catLabel}</div>
+      <div class="sms-txt">${txt}</div>
+      <div class="sms-acts">
+        <button class="btn-copy" id="cp${idx}" onclick="copySMS(${idx})">${L.copyBtn}</button>
+        <button class="btn-fav ${isFav?'on':''}" id="fv${idx}" onclick="toggleFav(${idx})">${isFav?'⭐':'☆'}</button>
+      </div><div class="sms-deco">💕</div>`;
+    list.appendChild(card);
+  });
+}
+function copySMS(idx){
+  const txt=SMS[idx][lang]||SMS[idx].fr;
+  const L=T[lang];
+  const doCopy=()=>{
+    const btn=document.getElementById('cp'+idx);
+    btn.textContent=L.copiedBtn;btn.classList.add('done');
+    showToast(L.copied);
+    setTimeout(()=>{btn.textContent=L.copyBtn;btn.classList.remove('done');},2200);
+  };
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(doCopy).catch(()=>{legacyCopy(txt);doCopy();});}
+  else{legacyCopy(txt);doCopy();}
+}
+function legacyCopy(txt){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}
+function toggleFav(idx){
+  if(smsFavs.has(idx)){smsFavs.delete(idx);document.getElementById('fv'+idx).textContent='☆';document.getElementById('fv'+idx).classList.remove('on');}
+  else{smsFavs.add(idx);document.getElementById('fv'+idx).textContent='⭐';document.getElementById('fv'+idx).classList.add('on');}
+}
+
+// =================== TABS ===================
+function showTab(tab,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t2=>t2.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');if(el)el.classList.add('active');
+}
+
+// =================== TOAST ===================
+function showToast(msg){const t2=document.getElementById('toast');t2.textContent=msg;t2.classList.add('show');setTimeout(()=>t2.classList.remove('show'),2500);}
+function fmtDate(d){const locs={fr:'fr-FR',ht:'fr-FR',en:'en-US'};return d.toLocaleDateString(locs[lang]||'fr-FR',{weekday:'long',month:'long',day:'numeric'});}
+</script>
+
+<!-- PWA INSTALL BANNER -->
+<div id="pwa-banner">
+  <div class="pwa-icon">🌸</div>
+  <div class="pwa-info">
+    <div class="pwa-title">Instale FleurApp 📱</div>
+    <div class="pwa-desc">Ajoute sou ekran telefòn ou · Ajouter sur l'écran</div>
+  </div>
+  <div class="pwa-btns">
+    <button class="btn-install" onclick="installApp()">⬇️ Instale</button>
+    <button class="btn-dismiss" onclick="dismissBanner()">✕</button>
+  </div>
+</div>
+
+<script>
+
+// =================== PWA SERVICE WORKER ===================
+const SW_CODE = `// FleurApp Service Worker v1.0
+const CACHE_NAME = 'fleurapp-v1';
+const ASSETS = [
+  '/index.html',
+  '/manifest.json',
+  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap'
+];
+
+// Install — cache everything
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(CACHE_NAME).then(cache => {
+      console.log('[FleurApp SW] Caching app shell');
+      return cache.addAll(ASSETS).catch(() => {});
+    })
+  );
+  self.skipWaiting();
+});
+
+// Activate — clean old caches
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+// Fetch — serve from cache, fallback to network
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    caches.match(e.request).then(cached => {
+      if (cached) return cached;
+      return fetch(e.request).then(response => {
+        if (!response || response.status !== 200 || response.type === 'opaque') return response;
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(e.request, clone));
+        return response;
+      }).catch(() => caches.match('/index.html'));
+    })
+  );
+});
+`;
+
+if ('serviceWorker' in navigator) {
+  const blob = new Blob([SW_CODE], {type: 'application/javascript'});
+  const swUrl  = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).then(reg => {
+    console.log('[FleurApp] Service Worker registered:', reg.scope);
+  }).catch(err => console.log('[FleurApp] SW error:', err));
+}
+
+// =================== INSTALL PROMPT ===================
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show banner after 3 seconds
+  setTimeout(() => {
+    if (!localStorage.getItem('pwa_dismissed')) {
+      document.getElementById('pwa-banner').classList.add('show');
+    }
+  }, 3000);
+});
+
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(result => {
+      if (result.outcome === 'accepted') {
+        showToast('✅ FleurApp ap enstale...');
+        document.getElementById('pwa-banner').classList.remove('show');
+      }
+      deferredPrompt = null;
+    });
+  } else {
+    // iOS instructions
+    showToast('📱 iOS: Peze "Partager" ➜ "Sur l'écran d'accueil"');
+    document.getElementById('pwa-banner').classList.remove('show');
+  }
+}
+
+function dismissBanner() {
+  document.getElementById('pwa-banner').classList.remove('show');
+  localStorage.setItem('pwa_dismissed', '1');
+}
+
+window.addEventListener('appinstalled', () => {
+  showToast('🎉 FleurApp enstale avèk siksè!');
+  document.getElementById('pwa-banner').classList.remove('show');
+});
+
+</script>
+
+<!-- ===== ADMOB INIT ===== -->
+<script>
+// Init Banner Ad
+window.addEventListener('load', function() {
+  try {
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  } catch(e) {
+    console.log('AdMob banner:', e);
+  }
+  // Show rewarded card when app is configured
+  setTimeout(function() {
+    if (document.getElementById('dash-sec') &&
+        document.getElementById('dash-sec').style.display !== 'none') {
+      document.getElementById('rewarded-card').style.display = 'block';
+    }
+  }, 2000);
+});
+
+// ===== REWARDED AD SIMULATION =====
+// (Pou vrè AdMob Rewarded, ou bezwen Android SDK — sa a se vèsyon web)
+function showRewardedAd() {
+  const progress = document.getElementById('rwd-progress');
+  const bar = document.getElementById('rwd-bar');
+  const btn = document.querySelector('.rewarded-btn');
+
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  progress.classList.add('show');
+
+  let pct = 0;
+  const interval = setInterval(function() {
+    pct += 3.33;
+    bar.style.width = Math.min(pct, 100) + '%';
+    if (pct >= 100) {
+      clearInterval(interval);
+      progress.classList.remove('show');
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      bar.style.width = '0%';
+      showToast('🎉 Mèsi pou sipò ou! FleurApp renmen ou 🌸');
+    }
+  }, 1000);
+}
+
+// ===== LANG UPDATES FOR ADMOB =====
+const origApplyLang = applyLang;
+applyLang = function() {
+  origApplyLang();
+  const L = {
+    fr: { rwdTitle: 'Soutenir FleurApp', rwdSub: 'Regardez une courte vidéo gratuitement', rwdBtn: 'Regarder une vidéo', rwdBtnSub: '30 secondes · Gratuit', rwdProg: '⏳ Vidéo en cours...' },
+    ht: { rwdTitle: 'Sipòte FleurApp', rwdSub: 'Gade yon ti videyo gratis', rwdBtn: 'Gade yon videyo', rwdBtnSub: '30 segonn · Gratis', rwdProg: '⏳ Videyo ap jwe...' },
+    en: { rwdTitle: 'Support FleurApp', rwdSub: 'Watch a short video for free', rwdBtn: 'Watch a video', rwdBtnSub: '30 seconds · Free', rwdProg: '⏳ Video playing...' }
+  };
+  const l = L[lang] || L.fr;
+  const el = function(id) { return document.getElementById(id); };
+  if (el('rwd-title'))     el('rwd-title').textContent     = l.rwdTitle;
+  if (el('rwd-sub'))       el('rwd-sub').textContent       = l.rwdSub;
+  if (el('rwd-btn-title')) el('rwd-btn-title').textContent = l.rwdBtn;
+  if (el('rwd-btn-sub'))   el('rwd-btn-sub').textContent   = l.rwdBtnSub;
+  if (el('rwd-prog-title'))el('rwd-prog-title').textContent= l.rwdProg;
+};
+
+// Show rewarded card after login
+const origShowDash = showDash;
+showDash = function() {
+  origShowDash();
+  setTimeout(function() {
+    const card = document.getElementById('rewarded-card');
+    if (card) card.style.display = 'block';
+  }, 500);
+};
+</script>
+</body>
+</html>
